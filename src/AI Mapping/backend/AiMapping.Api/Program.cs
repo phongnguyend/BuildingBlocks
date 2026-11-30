@@ -20,11 +20,7 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins(
                 "http://localhost:5173",
-                "http://127.0.0.1:5173",
-                "http://localhost",
-                "https://localhost",
-                "capacitor://localhost",
-                "ionic://localhost")
+                "http://127.0.0.1:5173")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
