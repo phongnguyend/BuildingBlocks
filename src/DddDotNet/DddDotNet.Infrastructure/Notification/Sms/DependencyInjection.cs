@@ -1,11 +1,11 @@
-﻿using DddDotNet.Infrastructure.Notification.Sms;
 using DddDotNet.Infrastructure.Notification.Sms.Azure;
 using DddDotNet.Infrastructure.Notification.Sms.Fake;
 using DddDotNet.Infrastructure.Notification.Sms.Twilio;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.Notification.Sms;
 
-public static class SmsNotificationServiceCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddTwilioSmsNotification(this IServiceCollection services, TwilioOptions options)
     {

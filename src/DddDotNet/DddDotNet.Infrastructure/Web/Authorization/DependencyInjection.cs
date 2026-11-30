@@ -1,15 +1,16 @@
-﻿using DddDotNet.Infrastructure.Web.Authorization.Policies;
+using DddDotNet.Infrastructure.Web.Authorization.Policies;
 using DddDotNet.Infrastructure.Web.Authorization.Requirements;
+using Microsoft.AspNetCore.Authorization;
 //using DddDotNet.Infrastructure.Web.ClaimsTransformations;
 //using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authorization;
-using System;
+using Microsoft.Extensions.DependencyInjection;
 using System.Linq;
 using System.Reflection;
+using System;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.Web.Authorization;
 
-public static class ServiceCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddAuthorizationPolicies(this IServiceCollection services, Assembly assembly)
     {

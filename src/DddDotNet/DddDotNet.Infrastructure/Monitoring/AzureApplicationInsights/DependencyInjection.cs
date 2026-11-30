@@ -1,10 +1,10 @@
-﻿using Microsoft.ApplicationInsights.DependencyCollector;
+using Microsoft.ApplicationInsights.DependencyCollector;
 using Microsoft.ApplicationInsights.Extensibility;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace DddDotNet.Infrastructure.Monitoring.AzureApplicationInsights;
 
-public static class AzureApplicationInsightsServiceCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddAzureApplicationInsights(this IServiceCollection services, AzureApplicationInsightsOptions azureApplicationInsightsOptions = null)
     {

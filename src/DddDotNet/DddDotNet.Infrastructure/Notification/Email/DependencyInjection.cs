@@ -1,11 +1,11 @@
-﻿using DddDotNet.Infrastructure.Notification.Email;
 using DddDotNet.Infrastructure.Notification.Email.Fake;
 using DddDotNet.Infrastructure.Notification.Email.SendGrid;
 using DddDotNet.Infrastructure.Notification.Email.Smtp;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.Notification.Email;
 
-public static class EmailNotificationServiceCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddSmtpEmailNotification(this IServiceCollection services, SmtpOptions options)
     {

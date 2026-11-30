@@ -1,10 +1,10 @@
-﻿using DddDotNet.Infrastructure.Notification.Web;
 using DddDotNet.Infrastructure.Notification.Web.Fake;
 using DddDotNet.Infrastructure.Notification.Web.SignalR;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.Notification.Web;
 
-public static class WebNotificationServiceCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddSignalRWebNotification<T>(this IServiceCollection services, SignalROptions options)
     {

@@ -1,9 +1,9 @@
-﻿using DddDotNet.Infrastructure.Caching;
 using Microsoft.Extensions.Caching.Cosmos;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.Caching;
 
-public static class CachingServiceCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddCaches(this IServiceCollection services, CachingOptions options = null)
     {

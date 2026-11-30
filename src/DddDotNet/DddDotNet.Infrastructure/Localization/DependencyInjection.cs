@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DddDotNet.Infrastructure.Localization;
 
-public static class LocalizationServiceCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddLocalization(this IServiceCollection services, LocalizationProviders providers)
     {
