@@ -1,4 +1,5 @@
-using DddDotNet.Infrastructure.Notification.WhatsApp;
+﻿using DddDotNet.Infrastructure.Notification.WhatsApp;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Net;
@@ -15,22 +16,25 @@ public class WhatsAppNotificationTests
     [Fact]
     public async Task SendAsync_PostsTextAndReturnsMessageId()
     {
+        var options = Options();
+        var message = Message();
+
         using var handler = new StubHandler(async (request, token) =>
         {
             Assert.Equal(HttpMethod.Post, request.Method);
-            Assert.Equal("https://graph.facebook.com/v23.0/123456/messages", request.RequestUri.ToString());
+            Assert.Equal($"https://graph.facebook.com/{options.ApiVersion}/{options.PhoneNumberId}/messages", request.RequestUri.ToString());
             Assert.Equal("Bearer", request.Headers.Authorization.Scheme);
-            Assert.Equal("test-token", request.Headers.Authorization.Parameter);
+            Assert.Equal(options.AccessToken, request.Headers.Authorization.Parameter);
             using var json = JsonDocument.Parse(await request.Content.ReadAsStringAsync(token));
             Assert.Equal("whatsapp", json.RootElement.GetProperty("messaging_product").GetString());
-            Assert.Equal("84912345678", json.RootElement.GetProperty("to").GetString());
+            Assert.Equal(message.PhoneNumber, json.RootElement.GetProperty("to").GetString());
             Assert.Equal("text", json.RootElement.GetProperty("type").GetString());
-            Assert.Equal("Hello", json.RootElement.GetProperty("text").GetProperty("body").GetString());
+            Assert.Equal(message.Message, json.RootElement.GetProperty("text").GetProperty("body").GetString());
             return Success();
         });
         using var client = new HttpClient(handler);
-        var sender = new WhatsAppNotification(client, Options());
-        Assert.Equal("wamid.test", await sender.SendAsync(Message()));
+        var sender = new WhatsAppNotification(client, options);
+        Assert.Equal("wamid.test", await sender.SendAsync(message));
     }
 
     [Theory]
@@ -133,14 +137,23 @@ public class WhatsAppNotificationTests
         Assert.Throws<ArgumentException>(() => new ServiceCollection().AddWhatsAppNotification(invalid));
     }
 
-    private static WhatsAppOptions Options() => new WhatsAppOptions
+    private static WhatsAppOptions Options()
     {
-        AccessToken = "test-token",
-        PhoneNumberId = "123456",
-        ApiVersion = "v23.0"
+        var options = new WhatsAppOptions();
+        Configuration().GetSection("Notification:WhatsApp").Bind(options);
+        return options;
+    }
+
+    private static WhatsAppMessage Message() => new WhatsAppMessage
+    {
+        PhoneNumber = Configuration()["Notification:WhatsApp:TestPhoneNumber"],
+        Message = "Hello"
     };
 
-    private static WhatsAppMessage Message() => new WhatsAppMessage { PhoneNumber = "84912345678", Message = "Hello" };
+    private static IConfiguration Configuration() => new ConfigurationBuilder()
+        .AddJsonFile("appsettings.json")
+        .AddUserSecrets("09f024f8-e8d1-4b78-9ddd-da941692e8fa")
+        .Build();
 
     private static HttpResponseMessage Success() => new HttpResponseMessage(HttpStatusCode.OK)
     {
