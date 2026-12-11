@@ -1,5 +1,4 @@
-﻿using DddDotNet.Infrastructure.Monitoring.AzureApplicationInsights;
-using DddDotNet.Infrastructure.Monitoring.OpenTelemetry;
+﻿using DddDotNet.Infrastructure.Monitoring.OpenTelemetry;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace DddDotNet.Infrastructure.Monitoring;
@@ -8,11 +7,6 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddMonitoringServices(this IServiceCollection services, MonitoringOptions monitoringOptions = null)
     {
-        if (monitoringOptions?.AzureApplicationInsights?.IsEnabled ?? false)
-        {
-            services.AddAzureApplicationInsights(monitoringOptions.AzureApplicationInsights);
-        }
-
         if (monitoringOptions?.OpenTelemetry?.IsEnabled ?? false)
         {
             services.AddClassifiedAdsOpenTelemetry(monitoringOptions.OpenTelemetry);

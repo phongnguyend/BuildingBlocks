@@ -8,6 +8,7 @@
   </Folder>
   <Folder Name="/Infrastructure/">
     <Project Path="DddDotNet.Infrastructure/DddDotNet.Infrastructure.csproj" />
+    <Project Path="DddDotNet.Patches/DddDotNet.Patches.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />

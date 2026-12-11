@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Version>1.0.0-beta2</Version>
+    <Description>Patched transitive dependency versions shared by DddDotNet projects.</Description>
+    <PackageProjectUrl>https://github.com/phongnguyend/DddDotNet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/phongnguyend/DddDotNet</RepositoryUrl>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Keep patch references transitive: do not set PrivateAssets="all".
+         For each override, record the upstream dependency and the reason it is needed.
+         Remove it once the upstream dependency graph resolves a patched version without it. -->
+
+    <!-- Microsoft.IdentityModel.Tokens 8.19.2 requests 10.0.2; Microsoft.Data.SqlClient 7.0.0 requests 9.0.13.
+         Override the vulnerable resolved version 10.0.2 with 11.0.1.
+         Advisory: https://github.com/advisories/GHSA-jhxf-6qff-p2jg -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+  </ItemGroup>
+
+</Project>

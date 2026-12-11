@@ -21,16 +21,23 @@ stages:
     pool:
       vmImage: ubuntu-latest
     steps:
-#      - task: UseDotNet@2
-#        displayName: Use .Net 5.0.200
-#        inputs:
-#          packageType: 'sdk'
-#          version: '5.0.200'
+      - task: UseDotNet@2
+        displayName: Use .NET 11 SDK
+        inputs:
+          packageType: 'sdk'
+          useGlobalJson: true
+          workingDirectory: 'src/DddDotNet'
       - task: DotNetCoreCLI@2
         displayName: dotnet restore
         inputs:
           command: 'restore'
-          projects: 'src/DddDotNet/DddDotNet.sln'
+          projects: 'src/DddDotNet/DddDotNet.slnx'
+          feedsToUse: 'select'
+      - task: DotNetCoreCLI@2
+        displayName: Restore Azure Functions extensions
+        inputs:
+          command: 'restore'
+          projects: 'src/DddDotNet/DddDotNet.AzureFunctions/DddDotNet.AzureFunctions.csproj'
           feedsToUse: 'select'
       - task: DotNetCoreCLI@2
         displayName: dotnet list package --vulnerable

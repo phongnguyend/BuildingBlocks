@@ -24,7 +24,7 @@ public class AzureQueueStorageReceiver<TConsumer, T> : IMessageReceiver<TConsume
         }, cancellationToken);
     }
 
-    private async Task ReceiveStringAsync(Func<string, Task> action, CancellationToken cancellationToken)
+    public async Task ReceiveStringAsync(Func<string, Task> action, CancellationToken cancellationToken = default)
     {
         await ReceiveBinaryDataAsync(async retrievedMessage =>
         {
