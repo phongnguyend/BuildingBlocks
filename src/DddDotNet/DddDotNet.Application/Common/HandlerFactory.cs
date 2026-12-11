@@ -1,9 +1,9 @@
-﻿using System;
+﻿using DddDotNet.Application.Decorators;
+using DddDotNet.CrossCuttingConcerns.ExtensionMethods;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using DddDotNet.Application.Decorators;
-using DddDotNet.CrossCuttingConcerns.ExtensionMethods;
 
 namespace DddDotNet.Application;
 

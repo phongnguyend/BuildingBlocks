@@ -1,5 +1,4 @@
-﻿using DddDotNet.Infrastructure.HealthChecks;
-using DddDotNet.Infrastructure.Messaging.AzureQueueStorage;
+﻿using DddDotNet.Infrastructure.Messaging.AzureQueueStorage;
 using DddDotNet.Infrastructure.Messaging.AzureServiceBus;
 using DddDotNet.Infrastructure.Messaging.Kafka;
 using DddDotNet.Infrastructure.Messaging.RabbitMQ;
@@ -10,13 +9,14 @@ using DddDotNet.Infrastructure.Storages.Azure;
 using DddDotNet.Infrastructure.Storages.Google;
 using DddDotNet.Infrastructure.Storages.Local;
 using DddDotNet.Infrastructure.Storages.Sftp;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using System;
 using System.Collections.Generic;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.HealthChecks;
 
-public static class HealthCheckBuilderExtensions
+public static class DependencyInjection
 {
     public static IHealthChecksBuilder AddHttp(
         this IHealthChecksBuilder builder,

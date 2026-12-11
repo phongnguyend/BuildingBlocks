@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace DddDotNet.Infrastructure.Monitoring;
 
-public static class MonitoringExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddMonitoringServices(this IServiceCollection services, MonitoringOptions monitoringOptions = null)
     {

@@ -8,7 +8,7 @@ using System.Reflection;
 
 namespace DddDotNet.Infrastructure.Monitoring.OpenTelemetry;
 
-public static class OpenTelemetryExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddClassifiedAdsOpenTelemetry(this IServiceCollection services, OpenTelemetryOptions options = null)
     {

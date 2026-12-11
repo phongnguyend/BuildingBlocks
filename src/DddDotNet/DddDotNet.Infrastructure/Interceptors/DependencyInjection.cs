@@ -1,11 +1,11 @@
 ﻿using Castle.DynamicProxy;
-using DddDotNet.Infrastructure.Interceptors;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Linq;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.Interceptors;
 
-public static class ServiceCollectionServiceExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection ConfigureInterceptors(this IServiceCollection services)
     {

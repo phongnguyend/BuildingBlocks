@@ -4,7 +4,7 @@ using System;
 
 namespace DddDotNet.Infrastructure.Configuration;
 
-public static class ConfigurationCollectionExtensions
+public static class DependencyInjection
 {
     public static IConfigurationBuilder AddAppConfiguration(this IConfigurationBuilder configurationBuilder, ConfigurationProviders options)
     {

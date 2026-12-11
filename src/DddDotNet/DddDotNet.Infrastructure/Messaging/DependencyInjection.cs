@@ -1,5 +1,5 @@
 ﻿using DddDotNet.Domain.Infrastructure.Messaging;
-using DddDotNet.Infrastructure.Messaging;
+using DddDotNet.Infrastructure.HealthChecks;
 using DddDotNet.Infrastructure.Messaging.AzureEventGrid;
 using DddDotNet.Infrastructure.Messaging.AzureEventHub;
 using DddDotNet.Infrastructure.Messaging.AzureQueueStorage;
@@ -7,12 +7,13 @@ using DddDotNet.Infrastructure.Messaging.AzureServiceBus;
 using DddDotNet.Infrastructure.Messaging.Fake;
 using DddDotNet.Infrastructure.Messaging.Kafka;
 using DddDotNet.Infrastructure.Messaging.RabbitMQ;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.Messaging;
 
-public static class MessagingCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddAzureEventGridSender<T>(this IServiceCollection services, AzureEventGridsOptions options)
     {

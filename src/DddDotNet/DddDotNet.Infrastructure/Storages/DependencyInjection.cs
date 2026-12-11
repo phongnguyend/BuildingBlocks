@@ -1,13 +1,14 @@
-﻿using DddDotNet.Infrastructure.Storages;
+﻿using DddDotNet.Infrastructure.HealthChecks;
 using DddDotNet.Infrastructure.Storages.Amazon;
 using DddDotNet.Infrastructure.Storages.Azure;
 using DddDotNet.Infrastructure.Storages.Fake;
 using DddDotNet.Infrastructure.Storages.Local;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.Storages;
 
-public static class StoragesCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddLocalStorageManager(this IServiceCollection services, LocalOptions options)
     {

@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Authorization;
 //using DddDotNet.Infrastructure.Web.ClaimsTransformations;
 //using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.DependencyInjection;
+using System;
 using System.Linq;
 using System.Reflection;
-using System;
 
 namespace DddDotNet.Infrastructure.Web.Authorization;
 

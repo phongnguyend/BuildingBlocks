@@ -24,7 +24,7 @@ using System.Reflection;
 
 namespace DddDotNet.Infrastructure.Logging;
 
-public static class LoggingExtensions
+public static class DependencyInjection
 {
     private static void UseClassifiedAdsLogger(this IWebHostEnvironment env, LoggingOptions options)
     {

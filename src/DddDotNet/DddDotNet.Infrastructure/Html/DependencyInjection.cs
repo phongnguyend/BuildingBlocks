@@ -1,12 +1,13 @@
 ﻿using DddDotNet.CrossCuttingConcerns.Html;
 using DddDotNet.Domain.Entities;
 using DddDotNet.Infrastructure.HtmlGenerators;
+using Microsoft.Extensions.DependencyInjection;
 using RazorLight;
 using System;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.Html;
 
-public static class HtmlWriterCollectionExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddHtmlGenerator(this IServiceCollection services)
     {

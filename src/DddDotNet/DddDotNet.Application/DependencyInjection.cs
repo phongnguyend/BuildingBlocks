@@ -1,12 +1,12 @@
-﻿using DddDotNet.Application;
-using DddDotNet.Domain.Entities;
+﻿using DddDotNet.Domain.Entities;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Linq;
 using System.Reflection;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Application;
 
-public static class ApplicationServicesExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {

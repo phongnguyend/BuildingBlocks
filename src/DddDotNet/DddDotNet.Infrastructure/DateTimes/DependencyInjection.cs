@@ -1,9 +1,9 @@
 ﻿using DddDotNet.CrossCuttingConcerns.DateTimes;
-using DddDotNet.Infrastructure.DateTimes;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace DddDotNet.Infrastructure.DateTimes;
 
-public static class DateTimeProviderExtensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddDateTimeProvider(this IServiceCollection services)
     {

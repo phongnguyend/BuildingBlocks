@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using DddDotNet.CrossCuttingConcerns.IO;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
-using DddDotNet.CrossCuttingConcerns.IO;
 
 namespace DddDotNet.Infrastructure.IO;
 
