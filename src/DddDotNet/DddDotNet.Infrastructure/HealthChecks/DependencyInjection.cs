@@ -3,7 +3,6 @@ using DddDotNet.Infrastructure.Messaging.AzureServiceBus;
 using DddDotNet.Infrastructure.Messaging.Kafka;
 using DddDotNet.Infrastructure.Messaging.RabbitMQ;
 using DddDotNet.Infrastructure.Notification.Email.Smtp;
-using DddDotNet.Infrastructure.Notification.Web.SignalR;
 using DddDotNet.Infrastructure.Storages.Amazon;
 using DddDotNet.Infrastructure.Storages.Azure;
 using DddDotNet.Infrastructure.Storages.Google;
@@ -207,27 +206,6 @@ public static class DependencyInjection
         return builder.Add(new HealthCheckRegistration(
             name,
             new SftpStorageHealthCheck(options),
-            failureStatus,
-            tags,
-            timeout));
-    }
-
-    public static IHealthChecksBuilder AddSignalR(
-        this IHealthChecksBuilder builder,
-        string endPoint,
-        string hubName,
-        string eventName,
-        string name = default,
-        HealthStatus? failureStatus = default,
-        IEnumerable<string> tags = default,
-        TimeSpan? timeout = default)
-    {
-        return builder.Add(new HealthCheckRegistration(
-            name,
-            new SignalRHealthCheck(
-                endPoint: endPoint,
-                hubName: hubName,
-                eventName: eventName),
             failureStatus,
             tags,
             timeout));

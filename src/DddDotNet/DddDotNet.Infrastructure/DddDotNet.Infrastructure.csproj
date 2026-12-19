@@ -63,8 +63,6 @@
     <PackageReference Include="HtmlSanitizer" Version="11.0.88" />
     <PackageReference Include="MailKit" Version="5.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="11.0.1" />
-    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
-    <PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="11.0.1" />
     <PackageReference Include="Microsoft.Azure.AppConfiguration.AspNetCore" Version="8.6.1" />
     <PackageReference Include="Microsoft.Azure.Cosmos" Version="3.65.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
